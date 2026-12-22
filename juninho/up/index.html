@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mercado Livre - Oferta</title>
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/base.css">
+<style>
+.faixa{padding-bottom:20px}.wrap{margin-top:0;padding-top:14px}.card{text-align:center}
+.tg{display:inline-flex;background:#ffe600;font-size:11px;font-weight:900;padding:5px 12px;border-radius:20px;text-transform:uppercase;letter-spacing:.8px;margin-bottom:10px}
+.pd{border:1px solid #e8e8e8;border-radius:12px;overflow:hidden;margin-bottom:14px;text-align:left}
+.pd img{width:100%;height:180px;object-fit:cover;background:#f5f5f5;display:block}
+.pd .c{padding:12px}.pd h3{font-size:15px;font-weight:800;margin-bottom:4px}
+.pd ul{list-style:none;font-size:13px;color:#555;line-height:1.7}.pd li::before{content:"✓ ";color:#00a650;font-weight:900}
+.pc{display:flex;gap:8px;justify-content:center;align-items:baseline;margin:10px 0 14px}
+.pc .de{font-size:13px;color:#aaa;text-decoration:line-through}.pc .po{font-size:26px;font-weight:900}
+.rc{background:none;border:0;color:#888;font-size:13px;font-family:inherit;cursor:pointer;text-decoration:underline;padding:8px}
+</style></head><body>
+<header class="faixa"><div class="faixa-topo"><img class="faixa-logo" src="https://ncmpbinformes.site/assets/images/logo27-clean.png" alt="Mercado Livre"></div></header>
+<div class="wrap"><div class="card">
+  <div class="tg">Oferta única</div>
+  <h1>Espere! Libere o combo com <b>95% OFF</b> também</h1>
+  <p class="sub">Só aparece uma vez, aqui nesta tela.</p>
+  <div class="pd"><img src="https://ncmpbinformes.site/assets/images/produtos/combo.jpg" alt=""><div class="c"><h3>Kit Carregador Turbo + Capa + Película</h3><ul><li>Compatível com o modelo</li><li>Mesmo pacote, sem frete extra</li><li>Garantia estendida 90 dias</li></ul></div></div>
+  <div class="pc"><span class="de">R$ 129,90</span><span class="po">R$ 6,49</span></div>
+  <button class="cta" id="a">SIM, QUERO ADICIONAR</button>
+  <button class="rc" id="r">Não, obrigado</button>
+</div></div>
+<div class="rodape">© 2026 Mercado Livre.</div>
+<script src="../assets/js/rotas.js"></script>
+<script>
+document.getElementById('a').addEventListener('click',function(){location.href=rota('checkout')+location.search;});
+document.getElementById('r').addEventListener('click',function(){location.href=rota('checkout')+location.search;});
+</script>
+</body></html>

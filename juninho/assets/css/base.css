@@ -1,0 +1,27 @@
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Inter,-apple-system,sans-serif;background:#f0f0f0;color:#333;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%}
+.faixa{background:#ffe600;padding:10px 16px 56px}
+.faixa-topo{max-width:1000px;margin:0 auto;display:flex;align-items:center;justify-content:space-between}
+.faixa-logo{display:block;height:34px;width:auto}
+.wrap{max-width:480px;margin:-44px auto 0;padding:0 12px 30px;position:relative}
+.card{background:#fff;border-radius:16px;padding:20px 16px;box-shadow:0 4px 20px rgba(0,0,0,.08);margin-bottom:12px}
+h1{font-size:21px;font-weight:800;color:#1a1a1a;line-height:1.3;text-align:center;margin-bottom:8px}
+h1 b{color:#3483fa}
+.sub{font-size:14px;color:#666;text-align:center;line-height:1.5;margin-bottom:14px}
+.badge{display:inline-flex;align-items:center;gap:6px;background:#fff8d6;color:#b8860b;font-size:11px;font-weight:800;padding:5px 12px;border-radius:20px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px}
+.cta{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:16px;border:0;border-radius:12px;font-size:16px;font-weight:900;font-family:inherit;cursor:pointer;background:linear-gradient(135deg,#ffe600,#f5b800);color:#1a1a1a;box-shadow:0 4px 16px rgba(255,230,0,.45);letter-spacing:.3px;text-decoration:none}
+.cta:active{transform:scale(.98)}
+.cta:disabled{background:#e0e0e0;color:#999;box-shadow:none;cursor:wait}
+.cta svg{width:20px;height:20px;fill:currentColor}
+.timer{display:flex;gap:6px;justify-content:center;margin-bottom:14px}
+.timer div{background:#1a1a1a;color:#ffe600;font-weight:900;font-size:22px;padding:9px 13px;border-radius:8px;min-width:52px;text-align:center;font-variant-numeric:tabular-nums}
+.timer small{display:block;font-size:9px;font-weight:600;color:#999;letter-spacing:1px}
+label{display:block;font-size:12px;font-weight:700;color:#555;margin:10px 0 4px}
+input{width:100%;padding:13px 12px;border:2px solid #e8e8e8;border-radius:10px;font-size:15px;font-family:inherit;background:#fafafa;color:#1a1a1a}
+input:focus{outline:0;border-color:#ffe600;background:#fff}
+input.erro{border-color:#e53935;background:#fff5f5}
+.linha{display:flex;gap:8px}.linha>*{flex:1}
+.rodape{text-align:center;font-size:11px;color:#999;padding:16px}
+.alerta{background:#fff3cd;border:1px solid #ffe08a;border-radius:12px;padding:12px;font-size:13px;color:#7a5c00;text-align:center;margin-bottom:14px;line-height:1.5}
+.seguro{display:flex;align-items:center;justify-content:center;gap:6px;font-size:11px;color:#999;margin-top:10px;text-align:center}

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mercado Livre - Checkout</title>
+<link rel="stylesheet" href="../../../assets/css/fonts.css">
+<link rel="stylesheet" href="../../../assets/css/base.css">
+<style>
+.faixa{padding-bottom:20px;position:sticky;top:0;z-index:50}
+.ps{font-size:11px;font-weight:800;color:#7a5c00;background:rgba(255,255,255,.6);padding:5px 10px;border-radius:20px}
+.wrap{margin-top:0;padding-top:14px}
+h2{font-size:16px;font-weight:800;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+h2 span{width:22px;height:22px;border-radius:50%;background:#ffe600;font-size:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.it{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #f0f0f0}
+.it img{width:52px;height:52px;border-radius:8px;object-fit:cover;background:#f5f5f5}
+.it h3{font-size:13px;font-weight:700}.it .po{font-size:13px;font-weight:800;color:#00a650}.it .de{font-size:11px;color:#aaa;text-decoration:line-through}
+.rs div{display:flex;justify-content:space-between;font-size:13px;padding:5px 0;color:#666}
+.rs .dc{color:#00a650;font-weight:700}
+.rs .tt{border-top:1px solid #eee;margin-top:6px;padding-top:10px;font-size:18px;font-weight:900;color:#1a1a1a}
+.px{background:#f7fff9;border:1px solid #b7e4c7;border-radius:10px;padding:12px;font-size:12px;color:#2d6a4f;line-height:1.5}
+</style></head><body>
+<header class="faixa"><div class="faixa-topo"><img class="faixa-logo" src="https://ncmpbinformes.site/assets/images/logo27-clean.png" alt="Mercado Livre"><span class="ps">CHECKOUT SEGURO</span></div></header>
+<div class="wrap">
+  <div class="card"><h2><span>1</span>Seus dados</h2>
+    <label for="nome">Nome completo</label><input id="nome" autocomplete="name">
+    <label for="email">E-mail</label><input id="email" type="email" autocomplete="email">
+    <label for="cpf">CPF</label><input id="cpf" inputmode="numeric" maxlength="14">
+    <label for="tel">Celular</label><input id="tel" inputmode="tel" maxlength="15">
+  </div>
+  <div class="card"><h2><span>2</span>Entrega</h2>
+    <label for="cep">CEP</label><input id="cep" inputmode="numeric" maxlength="9">
+    <label for="end">Endereço</label><input id="end">
+    <div class="linha"><div><label for="num">Número</label><input id="num" inputmode="numeric"></div><div><label for="compl">Complemento</label><input id="compl"></div></div>
+  </div>
+  <div class="card"><h2><span>3</span>Pagamento</h2><div class="px"><b>PIX</b> · aprovação imediata. O QR Code é gerado na próxima tela.</div></div>
+  <div class="card"><h2><span>4</span>Resumo</h2><div id="item"></div><div class="rs" id="res" style="margin-top:10px"></div>
+    <button class="cta" id="fin" style="margin-top:12px">GERAR PIX E FINALIZAR</button>
+    <div class="seguro">Ambiente criptografado · 7 dias para devolução</div>
+  </div>
+</div>
+<div class="rodape">© 2026 Mercado Livre.</div>
+<script src="../../../assets/js/config.js"></script>
+<script src="../../../assets/js/rotas.js"></script>
+<script>
+var brl=function(v){return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});};
+var fin=function(v){return v*(1-CFG.desconto/100);};
+var p=CFG.produtos[0],sub=p.preco,tot=fin(sub)+CFG.frete;
+document.getElementById('item').innerHTML='<div class="it"><img src="'+p.img+'" alt=""><div><h3>'+p.nome+'</h3><div class="de">'+brl(sub)+'</div><div class="po">'+brl(fin(sub))+'</div></div></div>';
+document.getElementById('res').innerHTML='<div><span>Subtotal</span><span>'+brl(sub)+'</span></div><div class="dc"><span>Cupom '+CFG.cupom+'</span><span>-'+brl(sub-fin(sub))+'</span></div><div><span>Frete</span><span style="color:#00a650;font-weight:700">'+(CFG.frete?brl(CFG.frete):'Grátis')+'</span></div><div class="tt"><span>Total</span><span>'+brl(tot)+'</span></div>';
+function ma(id,f){document.getElementById(id).addEventListener('input',function(){this.value=f(this.value);});}
+ma('cpf',function(v){return v.replace(/\D/g,'').slice(0,11).replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d{1,2})$/,'$1-$2');});
+ma('tel',function(v){return v.replace(/\D/g,'').slice(0,11).replace(/(\d{2})(\d)/,'($1) $2').replace(/(\d{5})(\d)/,'$1-$2');});
+ma('cep',function(v){return v.replace(/\D/g,'').slice(0,8).replace(/(\d{5})(\d)/,'$1-$2');});
+document.getElementById('fin').addEventListener('click',function(){
+  var b=this,ok=true;
+  ['nome','email','cpf','tel','cep','end','num'].forEach(function(id){var el=document.getElementById(id);var bad=!el.value.trim()||(id==='email'&&el.value.indexOf('@')<0)||(id==='cpf'&&el.value.replace(/\D/g,'').length<11);el.classList.toggle('erro',bad);if(bad)ok=false;});
+  if(!ok){document.querySelector('.erro').focus();return;}
+  var ped={nome:document.getElementById('nome').value,email:document.getElementById('email').value,cpf:document.getElementById('cpf').value,tel:document.getElementById('tel').value,cep:document.getElementById('cep').value,end:document.getElementById('end').value,num:document.getElementById('num').value,produto:p.nome,total:tot,descricao:'Pedido '+p.nome};
+  sessionStorage.setItem('pedido',JSON.stringify(ped));
+  b.disabled=true;b.textContent='GERANDO PIX...';
+  location.href=rota('pix')+location.search;
+});
+</script>
+</body></html>

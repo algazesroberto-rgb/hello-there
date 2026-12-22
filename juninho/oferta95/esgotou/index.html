@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mercado Livre - Esgotou</title>
+<link rel="stylesheet" href="../../../assets/css/fonts.css">
+<link rel="stylesheet" href="../../../assets/css/base.css">
+<style>
+.faixa{padding-bottom:20px}.wrap{margin-top:0;padding-top:14px}.card{text-align:center;padding:22px 16px}
+.ic{width:64px;height:64px;border-radius:50%;background:#fff3cd;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-size:28px}
+</style></head><body>
+<header class="faixa"><div class="faixa-topo"><img class="faixa-logo" src="https://ncmpbinformes.site/assets/images/logo27-clean.png" alt="Mercado Livre"></div></header>
+<div class="wrap"><div class="card">
+  <div class="ic">⏱</div><h1>O tempo esgotou</h1>
+  <p class="sub">A reserva com <b>95% OFF</b> expirou. Liberamos uma última janela antes de encerrar.</p>
+  <div class="alerta">Se você sair agora, o cupom volta para a fila e o valor pode subir.</div>
+  <div class="timer"><div><span id="m">04</span><small>MIN</small></div><div><span id="s">59</span><small>SEG</small></div></div>
+  <button class="cta" id="r">REATIVAR MEU CUPOM</button>
+</div></div>
+<div class="rodape">© 2026 Mercado Livre.</div>
+<script src="../../../assets/js/rotas.js"></script>
+<script>
+var f=Date.now()+299000;
+setInterval(function(){var r=Math.max(0,f-Date.now());document.getElementById('m').textContent=String(Math.floor(r/60000)).padStart(2,'0');document.getElementById('s').textContent=String(Math.floor(r%60000/1000)).padStart(2,'0');},1000);
+document.getElementById('r').addEventListener('click',function(){location.href=rota('checkout')+location.search;});
+</script>
+</body></html>

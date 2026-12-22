@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Mercado Livre - Questionário</title>
+<link rel="stylesheet" href="../../../assets/css/fonts.css">
+<link rel="stylesheet" href="../../../assets/css/base.css">
+<style>
+.qc{max-width:520px;margin:-44px auto 0;padding:0 12px}
+.pr{background:#fff;border-radius:16px;padding:14px 16px;margin-bottom:12px;box-shadow:0 4px 20px rgba(0,0,0,.08)}
+.pt{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:600;margin-bottom:10px}
+.ao{display:flex;align-items:center;gap:6px;font-size:12px;color:rgba(0,0,0,.55);font-weight:400}
+.ao .d{width:8px;height:8px;border-radius:50%;background:#00a650;animation:pu 1.5s infinite}
+@keyframes pu{0%,100%{opacity:1}50%{opacity:.4}}
+.dots{display:flex;gap:6px}
+.dots i{flex:1;height:6px;border-radius:3px;background:#e6e6e6}
+.dots i.on{background:#a9c9fb}.dots i.done{background:#3483fa}
+.qcard{background:#fff;border-radius:16px;overflow:clip;box-shadow:0 4px 20px rgba(0,0,0,.08);margin-bottom:16px}
+.qs{display:none}.qs.on{display:block}
+.qi{width:100%;height:auto;display:block;background:#fff6cc}
+.qt{font-size:18px;font-weight:600;line-height:1.35;padding:16px 16px 12px}
+.op{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 16px 20px}
+.ob{background:#f8f8f8;border:2px solid #e8e8e8;border-radius:12px;padding:14px 12px;font-size:14px;font-weight:600;color:#444;cursor:pointer;font-family:inherit}
+.ob.sel{background:#fff8d6;border-color:#ffe600;color:#1a1a1a}
+.nw{padding:0 16px 20px}
+.nb{width:100%;padding:16px;border:0;border-radius:10px;font-size:16px;font-weight:700;font-family:inherit;background:#e0e0e0;color:#999;cursor:not-allowed}
+.nb.on{background:linear-gradient(135deg,#ffe600,#f5b800);color:#1a1a1a;cursor:pointer}
+.cg{display:none;padding:20px 16px}.cg.on{display:block}
+.ct{display:flex;gap:14px;align-items:center;margin-bottom:16px}
+.tr{width:60px;height:60px;border-radius:50%;background:#fff6c2;display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0}
+.pm{border:1px solid rgba(0,0,0,.1);border-radius:12px;overflow:hidden;margin-bottom:16px}
+.pl{list-style:none;padding:2px 14px}
+.pl li{display:flex;gap:12px;padding:10px 0;font-size:14px}
+.pl li+li{border-top:1px solid rgba(0,0,0,.08)}
+.pi{width:34px;height:34px;border-radius:50%;background:rgba(52,131,250,.1);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:16px}
+.pl b{display:block;font-size:15px}.pl small{display:block;font-size:13px;color:rgba(0,0,0,.55)}
+.cf{position:fixed;inset:0;pointer-events:none;z-index:1000;overflow:hidden}
+.cp{position:absolute;width:9px;height:9px;top:-20px;animation:fall linear forwards}
+@keyframes fall{0%{transform:translateY(0) rotate(0);opacity:1}100%{transform:translateY(100vh) rotate(720deg);opacity:0}}
+</style></head><body>
+<header class="faixa"><div class="faixa-topo"><img class="faixa-logo" src="https://ncmpbinformes.site/assets/images/logo27-clean.png" alt="Mercado Livre"></div></header>
+<div class="qc">
+  <div class="pr"><div class="pt"><span>Pergunta <span id="ptx">1 de 5</span></span><span class="ao"><span class="d"></span><span><b id="onc">1.847</b> participando</span></span></div><div class="dots"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div></div>
+  <div class="qcard">
+    <div class="qs on" data-q="1"><img class="qi" src="https://ncmpbinformes.site/assets/images/questionario/1.jpg" alt=""><h2 class="qt">Com que frequência você faz compras online?</h2><div class="op"><button class="ob" data-q="1">Sempre</button><button class="ob" data-q="1">Às vezes</button><button class="ob" data-q="1">Ocasionalmente</button><button class="ob" data-q="1">Raramente</button></div></div>
+    <div class="qs" data-q="2"><img class="qi" src="https://ncmpbinformes.site/assets/images/questionario/brilho.jpg" alt=""><h2 class="qt">Qual é sua opinião sobre a variedade de produtos disponíveis?</h2><div class="op"><button class="ob" data-q="2">Excelente</button><button class="ob" data-q="2">Boa</button><button class="ob" data-q="2">Aceitável</button><button class="ob" data-q="2">Insatisfatória</button></div></div>
+    <div class="qs" data-q="3"><img class="qi" src="https://ncmpbinformes.site/assets/images/questionario/entrega.jpg" alt=""><h2 class="qt">Como você classificaria a eficiência da entrega?</h2><div class="op"><button class="ob" data-q="3">Muito rápida</button><button class="ob" data-q="3">Rápida</button><button class="ob" data-q="3">Aceitável</button><button class="ob" data-q="3">Lenta</button></div></div>
+    <div class="qs" data-q="4"><img class="qi" src="https://ncmpbinformes.site/assets/images/questionario/mercado.jpg" alt=""><h2 class="qt">Em relação ao atendimento ao cliente, como você descreveria?</h2><div class="op"><button class="ob" data-q="4">Excelente</button><button class="ob" data-q="4">Bom</button><button class="ob" data-q="4">Regular</button><button class="ob" data-q="4">Insatisfatório</button></div></div>
+    <div class="qs" data-q="5"><img class="qi" src="https://ncmpbinformes.site/assets/images/questionario/escolha.jpg" alt=""><h2 class="qt">Por onde você conheceu o Mercado Livre?</h2><div class="op"><button class="ob" data-q="5">Pelo Instagram</button><button class="ob" data-q="5">Pelo TikTok</button><button class="ob" data-q="5">Pelo Facebook</button><button class="ob" data-q="5">Pelo Google</button></div></div>
+    <div class="cg" id="cg">
+      <div class="ct"><div class="tr">🏆</div><div><h1 style="text-align:left;font-size:22px">Parabéns!</h1><p style="font-size:14px;color:#777">Você concluiu o questionário e <b>ganhou um prêmio</b>.</p></div></div>
+      <div class="pm"><img class="qi" src="https://ncmpbinformes.site/assets/images/questionario/descubra.jpg" alt=""><ul class="pl"><li><span class="pi">🎯</span><span><b>2 giros na Roleta</b><small>Gire e escolha seu produto</small></span></li><li><span class="pi">🎁</span><span><b>Acesso grátis à promoção</b><small>Ação de Natal e aniversário</small></span></li></ul></div>
+      <button class="cta" id="claim" style="position:sticky;bottom:12px">GIRAR A ROLETA AGORA</button>
+    </div>
+    <div class="nw" id="nw"><button class="nb" id="nb">PRÓXIMO →</button></div>
+  </div>
+  <div class="rodape">Mercado Livre — Ação comemorativa de Natal.</div>
+</div>
+<div class="cf" id="cfc"></div>
+<script src="../../../assets/js/rotas.js"></script>
+<script>
+var cur=1,sel={},busy=false,nb=document.getElementById('nb');
+function prog(){document.getElementById('ptx').textContent=cur<=5?cur+' de 5':'Concluído';document.querySelectorAll('.dots i').forEach(function(d,i){d.classList.toggle('done',i+1<cur);d.classList.toggle('on',i+1===cur);});}
+document.querySelectorAll('.ob').forEach(function(b){b.addEventListener('click',function(){var q=this.dataset.q;document.querySelectorAll('.ob[data-q="'+q+'"]').forEach(function(x){x.classList.remove('sel');});this.classList.add('sel');sel[q]=1;nb.classList.add('on');});});
+nb.addEventListener('click',function(){if(!nb.classList.contains('on')||busy)return;busy=true;setTimeout(function(){busy=false;},320);
+var s=document.querySelector('.qs[data-q="'+cur+'"]');s.classList.remove('on');
+if(cur<5){cur++;prog();document.querySelector('.qs[data-q="'+cur+'"]').classList.add('on');if(!sel[cur])nb.classList.remove('on');if(cur===5)nb.textContent='FINALIZAR ✓';}
+else{cur++;prog();document.getElementById('nw').style.display='none';document.getElementById('cg').classList.add('on');conf();}});
+function conf(){var c=document.getElementById('cfc'),col=['#ffe600','#f5b800','#00a650','#3483fa'];for(var i=0;i<60;i++){var p=document.createElement('div');p.className='cp';p.style.left=Math.random()*100+'%';p.style.background=col[i%4];p.style.animationDuration=(Math.random()*2+2)+'s';c.appendChild(p);}setTimeout(function(){c.innerHTML='';},5000);}
+var on=1847;setInterval(function(){on+=Math.floor(Math.random()*7)-3;if(on<1800)on=1800;if(on>1900)on=1900;document.getElementById('onc').textContent=on.toLocaleString('pt-BR');},3000);
+document.getElementById('claim').addEventListener('click',function(){location.href=rota('roleta')+location.search;});
+</script>
+</body></html>

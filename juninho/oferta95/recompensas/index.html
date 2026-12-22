@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mercado Livre - Prêmio</title>
+<link rel="stylesheet" href="../../../assets/css/fonts.css">
+<link rel="stylesheet" href="../../../assets/css/base.css">
+<style>
+.cp{background:linear-gradient(135deg,#ffe600,#f5b800);border:2px dashed #c99a00;border-radius:12px;padding:14px;text-align:center;margin-bottom:14px}
+.cp strong{display:block;font-size:26px;font-weight:900;letter-spacing:1px}
+.cp small{font-size:11px;font-weight:700;color:#7a5c00;text-transform:uppercase;letter-spacing:1px}
+.sc{font-size:13px;font-weight:800;color:#999;text-transform:uppercase;letter-spacing:1px;text-align:center;margin:18px 0 10px}
+.pr{display:flex;gap:12px;background:#fff;border:1px solid #e8e8e8;border-radius:12px;padding:10px;margin-bottom:8px;align-items:center}
+.pr img{width:70px;height:70px;object-fit:cover;border-radius:8px;background:#f5f5f5}
+.pr h3{font-size:14px;font-weight:700}.pr .de{font-size:12px;color:#999;text-decoration:line-through;margin-top:3px}
+.pr .po{font-size:15px;font-weight:900;color:#00a650}.pr .of{font-size:10px;font-weight:800;background:#00a650;color:#fff;padding:2px 6px;border-radius:4px;margin-left:4px}
+</style></head><body>
+<header class="faixa"><div class="faixa-topo"><img class="faixa-logo" src="https://ncmpbinformes.site/assets/images/logo27-clean.png" alt="Mercado Livre"></div></header>
+<div class="wrap"><div class="card">
+  <div class="badge">PRÊMIO LIBERADO</div>
+  <h1>Seu cupom de <b>95% OFF</b> está reservado</h1>
+  <p class="sub">Use nos produtos abaixo antes que o tempo acabe.</p>
+  <div class="cp"><small>Cupom exclusivo</small><strong id="cup">NATAL95</strong></div>
+  <div class="timer"><div><span id="tm">09</span><small>MIN</small></div><div><span id="ts">59</span><small>SEG</small></div></div>
+  <a class="cta" id="ic">USAR MEU CUPOM AGORA →</a>
+  <div class="seguro">Reserva válida enquanto o contador estiver ativo</div>
+</div><p class="sc">Escolha seu produto</p><div id="lista"></div></div>
+<div class="rodape">© 2026 Mercado Livre.</div>
+<script src="../../../assets/js/config.js"></script>
+<script src="../../../assets/js/rotas.js"></script>
+<script>
+var brl=function(v){return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});};
+var fin=function(v){return v*(1-CFG.desconto/100);};
+document.getElementById('cup').textContent=CFG.cupom;
+document.getElementById('lista').innerHTML=CFG.produtos.map(function(p){return '<div class="pr"><img src="'+p.img+'" alt=""><div><h3>'+p.nome+'</h3><div class="de">'+brl(p.preco)+'</div><div class="po">'+brl(fin(p.preco))+' <span class="of">-'+CFG.desconto+'%</span></div></div></div>';}).join('');
+var fim=+(localStorage.getItem('ml_dl')||0);if(!fim||fim<Date.now()){fim=Date.now()+CFG.timer.recompensas*1000;localStorage.setItem('ml_dl',fim);}
+setInterval(function(){var r=Math.max(0,fim-Date.now());document.getElementById('tm').textContent=String(Math.floor(r/60000)).padStart(2,'0');document.getElementById('ts').textContent=String(Math.floor(r%60000/1000)).padStart(2,'0');},1000);
+document.getElementById('ic').addEventListener('click',function(){location.href=rota('checkout')+location.search;});
+</script>
+</body></html>

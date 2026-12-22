@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Mercado Livre - Questionário Premiado</title>
+<link rel="stylesheet" href="../../assets/css/fonts.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<style>
+.urgency{background:#ffe600;border-bottom:1px solid rgba(0,0,0,.1);text-align:center;padding:8px 16px;font-size:11px;font-weight:700;position:sticky;top:0;z-index:100}
+.urgency strong{color:#2968c8}
+.ht{font-size:21px;font-weight:800;color:#1a1a2e;line-height:1.3;margin-bottom:8px;text-align:center}
+.ht .hl{color:#3483fa}
+.hs{font-size:15px;color:rgba(0,0,0,.6);text-align:center;margin-bottom:16px;line-height:1.45}
+.vw{border-radius:12px;overflow:hidden;margin-bottom:16px}
+.cf{position:relative;width:100%;padding-top:56.25%;background:#000}
+.cf video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.ov{position:absolute;inset:0;border:0;background:rgba(0,0,0,.3);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;z-index:3;transition:opacity .25s}
+.ov.hide{opacity:0;pointer-events:none}
+.ov i{width:64px;height:64px;border-radius:50%;background:rgba(52,131,250,.96);display:flex;align-items:center;justify-content:center}
+.ov svg{width:30px;height:30px;fill:#fff}
+.ov span{font-size:15px;font-weight:800;color:#fff;text-shadow:0 1px 4px #000}
+.live{position:absolute;top:10px;left:10px;display:inline-flex;align-items:center;gap:6px;background:rgba(0,0,0,.6);color:#fff;font-size:12px;font-weight:600;padding:6px 10px;border-radius:999px}
+.live .d{width:8px;height:8px;border-radius:50%;background:#ff3b30;animation:pd 1.5s infinite}
+@keyframes pd{0%,100%{box-shadow:0 0 0 0 rgba(229,57,53,.5)}50%{box-shadow:0 0 0 5px rgba(229,57,53,0)}}
+.ver{display:flex;align-items:center;justify-content:center;gap:5px;font-size:12px;color:rgba(0,0,0,.6);margin-bottom:16px}
+.cta-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:16px;border:0;border-radius:12px;font-size:16px;font-weight:800;font-family:inherit;cursor:pointer}
+.cta-btn.disabled{background:#e0e0e0;color:#999;cursor:not-allowed}
+.cta-btn.disabled .sp{width:18px;height:18px;border:2px solid #999;border-color:#999 #ccc #ccc;border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{100%{transform:rotate(360deg)}}
+.cta-btn.active{background:linear-gradient(135deg,#ffe600,#f5d000);color:#333;animation:pb 2s infinite}
+@keyframes pb{0%,100%{transform:scale(1)}50%{transform:scale(1.02)}}
+.com{background:#fff;border-radius:16px;padding:20px 16px 8px;margin:12px 0 20px}
+.com h2{font-size:20px;font-weight:400;margin-bottom:14px}
+.com .s{font-size:14px;font-weight:600;margin-bottom:2px}
+.cm{display:flex;gap:12px;padding:16px 0;border-bottom:1px solid rgba(0,0,0,.08)}
+.cm:last-child{border-bottom:0}
+.av{width:36px;height:36px;border-radius:50%;flex-shrink:0;background:#3483fa;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px}
+.cb{flex:1;min-width:0}
+.cn{font-size:14px;font-weight:600}.cn span{font-weight:400;color:rgba(0,0,0,.55);font-size:13px}
+.ct{font-size:14px;color:rgba(0,0,0,.8);line-height:1.45;margin-top:4px}
+.cmeta{display:flex;gap:6px;align-items:center;margin-top:8px;font-size:12px;color:rgba(0,0,0,.55)}
+.lk{border:0;background:none;font:inherit;color:inherit;cursor:pointer;display:inline-flex;gap:4px;align-items:center;padding:4px 6px;border-radius:6px}
+.lk.on{color:#3483fa;font-weight:600}
+.lk svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8}
+.rp{display:flex;gap:10px;margin-top:12px;padding:12px;background:#f5f5f5;border-radius:8px}
+.rp .a{width:28px;height:28px;border-radius:50%;background:#ffe600;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:11px;color:#7a5c00;flex-shrink:0}
+.rp b{font-size:13px;display:flex;gap:4px;align-items:center}
+.rp p{font-size:13px;color:rgba(0,0,0,.8);margin-top:3px;line-height:1.45}
+</style></head><body>
+<div class="urgency"><span>Esta oferta expira em <strong id="dt">hoje</strong>! Vagas limitadas.</span></div>
+<header class="faixa"><div class="faixa-topo"><img class="faixa-logo" src="https://ncmpbinformes.site/assets/images/logo27-clean.png" alt="Mercado Livre"></div></header>
+<div class="wrap"><div class="card">
+  <div class="badge">EVENTO EXCLUSIVO</div>
+  <h1 class="ht">Parabéns! Você foi selecionado para o <span class="hl">Questionário Premiado</span> do Mercado Livre</h1>
+  <p class="hs">Participe agora e concorra a prêmios exclusivos. Assista ao vídeo completo para liberar sua participação.</p>
+  <div class="vw"><div class="cf">
+    <video id="v" playsinline muted autoplay preload="auto" poster="https://ncmpbinformes.site/assets/video/vsl-poster.jpg"><source src="https://ncmpbinformes.site/assets/video/vsl.mp4" type="video/mp4"></video>
+    <button class="ov" id="ov"><i><svg viewBox="0 0 24 24"><path d="M3 10v4h4l5 5V5L7 10H3zm13.5 2c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg></i><span>Toque para ativar o som</span></button>
+    <div class="live"><span class="d"></span><span><b id="wc">280</b> assistindo agora</span></div>
+  </div></div>
+  <div class="ver">✓ Evento verificado</div>
+  <button id="cta" class="cta-btn disabled" disabled><div class="sp"></div><span id="ctxt">Aguarde o vídeo... (0:03)</span></button>
+</div>
+<div class="com"><h2>Opiniões dos participantes</h2><p class="s">Mais recentes</p>
+  <div class="cm"><div class="av">MS</div><div class="cb"><div class="cn">Maria S. <span>· São Paulo, SP</span></div><div class="ct">Pensei que era mentira, mas meu prêmio chegou mesmo! Respondi e ganhei um cupom de R$150!</div><div class="cmeta"><button class="lk" data-l="c1"><svg viewBox="0 0 24 24"><path d="M7 10v11H4a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1h3zm0 0 4-7a2.5 2.5 0 0 1 2.4 3.1L12.8 9H19a2 2 0 0 1 2 2.3l-1.2 7.2A2 2 0 0 1 17.8 20H7"/></svg><span class="n">12</span></button>·<span style="color:#3483fa;font-weight:600">Responder</span>·<span>2m atrás</span></div></div></div>
+  <div class="cm"><div class="av" style="background:#00a650">JP</div><div class="cb"><div class="cn">João P. <span>· Recife, PE</span></div><div class="ct">Consegui! O questionário levou 30 segundos. Resgatei meu fone bluetooth grátis.</div><div class="cmeta"><button class="lk" data-l="c2"><svg viewBox="0 0 24 24"><path d="M7 10v11H4a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1h3zm0 0 4-7a2.5 2.5 0 0 1 2.4 3.1L12.8 9H19a2 2 0 0 1 2 2.3l-1.2 7.2A2 2 0 0 1 17.8 20H7"/></svg><span class="n">8</span></button>·<span style="color:#3483fa;font-weight:600">Responder</span>·<span>5m atrás</span></div></div></div>
+  <div class="cm"><div class="av" style="background:#ff7733">CA</div><div class="cb"><div class="cn">Carla Almeida <span>· Curitiba, PR</span></div><div class="ct">Alguém sabe como resgata?</div><div class="cmeta"><button class="lk" data-l="c3"><svg viewBox="0 0 24 24"><path d="M7 10v11H4a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1h3zm0 0 4-7a2.5 2.5 0 0 1 2.4 3.1L12.8 9H19a2 2 0 0 1 2 2.3l-1.2 7.2A2 2 0 0 1 17.8 20H7"/></svg><span class="n">3</span></button>·<span style="color:#3483fa;font-weight:600">Responder</span>·<span>7m atrás</span></div>
+    <div class="rp"><div class="a">ML</div><div><b>Mercado Livre ✓ <span style="font-weight:400;color:rgba(0,0,0,.55)">· Resposta oficial</span></b><p>Olá Carla! Basta clicar no botão "PARTICIPAR DO QUESTIONÁRIO" após o vídeo.</p></div></div>
+  </div></div>
+</div></div>
+<div class="rodape">© 2026 Mercado Livre.</div>
+<script src="../../assets/js/rotas.js"></script>
+<script>
+document.getElementById('dt').textContent=new Date().toLocaleDateString('pt-BR',{day:'numeric',month:'long'});
+var cta=document.getElementById('cta'),tx=document.getElementById('ctxt'),st=false;
+function gate(){if(st)return;st=true;var n=3;(function t(){if(n<=0){cta.disabled=false;cta.className='cta-btn active';tx.textContent='PARTICIPAR DO QUESTIONÁRIO';var s=document.querySelector('.sp');if(s)s.style.display='none';return;}tx.textContent='Aguarde o vídeo... (0:0'+n+')';n--;setTimeout(t,1000);})();}
+cta.addEventListener('click',function(){if(!cta.disabled)location.href=rota('questionario')+location.search;});
+setTimeout(gate,20000);
+var v=document.getElementById('v'),ov=document.getElementById('ov');
+v.addEventListener('playing',gate);
+ov.addEventListener('click',function(){v.muted=false;v.currentTime=0;v.play().catch(function(){});ov.classList.add('hide');gate();});
+v.play().catch(function(){});
+var w=280+Math.floor(Math.random()*120),wc=document.getElementById('wc');wc.textContent=w;
+setInterval(function(){w+=Math.floor(Math.random()*7)-3;if(w<250)w=255;if(w>450)w=440;wc.textContent=w;},3000);
+(function(){var K='lk',s={};try{s=JSON.parse(localStorage.getItem(K)||'{}');}catch(e){}
+document.querySelectorAll('.lk').forEach(function(b){var e=b.querySelector('.n'),base=+e.textContent;function p(o){b.classList.toggle('on',o);e.textContent=base+(o?1:0);}p(!!s[b.dataset.l]);b.addEventListener('click',function(){var on=!s[b.dataset.l];if(on)s[b.dataset.l]=1;else delete s[b.dataset.l];try{localStorage.setItem(K,JSON.stringify(s));}catch(e){}p(on);});});})();
+</script>
+</body></html>

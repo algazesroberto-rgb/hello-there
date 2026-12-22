@@ -1,0 +1,3 @@
+window.ROTAS={raiz:'/',vsl:'/vsl/',questionario:'/oferta95/questionario/',roleta:'/oferta95/roleta/',recompensas:'/oferta95/recompensas/',checkout:'/oferta95/checkout/',pix:'/oferta95/pix/',up:'/up/',esgotou:'/oferta95/esgotou/',reembolso:'/oferta95/reembolso/'};
+function rota(n){return (window.ROTAS&&window.ROTAS[n])||'/';}
+setInterval(function(){var q=new URLSearchParams(location.search),l=document.getElementsByTagName('a');for(var i=0;i<l.length;i++){if(l[i].href.includes('#'))continue;var u=new URL(l[i].href);['src','sck','utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(function(f){if(q.get(f))u.searchParams.set(f,q.get(f));});l[i].href=u.href;}},500);
